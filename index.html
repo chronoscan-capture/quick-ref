@@ -1,123 +1,41 @@
-
-
-<!-- index.html -->
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZGWE5ZCVT"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-JZGWE5ZCVT');
-  </script>
-  <!--fin-->
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify/themes/vue.css">
-  <!--https://dev.materialdesignicons.com/getting-started/webfont-->
-  <link rel="stylesheet" href="https://cdn.materialdesignicons.com/5.7.55/css/materialdesignicons.min.css">
-  <!--<link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Two+Tone|Material+Icons+Round|Material+Icons+Sharp" rel="stylesheet"/>-->
-  <link rel="shortcut icon" href="./favicon.ico"> 
-  <title>Quick reference guide</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ChronoScan documentation</title>
+  <link rel="shortcut icon" href="/quick-ref/favicon.ico">
+  <script>
+    // The documentation lives in the official manuals at chronoscan.org. This page only forwards the old quick-ref
+    // addresses, which installed ChronoScan versions still open (help buttons, wci_params descriptions). Do not remove it.
+    function quickRefTarget(hash) {
+      var web = 'https://chronoscan.org/wcidoc/', desktop = 'https://chronoscan.org/doc/';
+      var rules = [ // first match wins
+        ['enterprise/administration', web + 'database_parameters.htm'],
+        ['enterprise/enterprise-backup', web + 'enterprise_backup_from_the_web_interface.htm'],
+        ['enterprise/users/user-password-man', web + 'changing_your_own_password.htm'],
+        ['enterprise/users', web + 'password_policy.htm'],
+        ['enterprise/reports', web + 'scheduling_reports.htm'],
+        ['enterprise/indexer', web + 'field_scripts_in_the_indexer.htm'],
+        ['enterprise/jobs', web + 'chronoscript_editor.htm'],
+        ['enterprise', web + 'index.htm'],
+        ['desktop/debugging-vbscripts', desktop + 'debugging_vbscripts.htm']
+      ];
+      var path = String(hash || '').toLowerCase().replace(/^#/, '').replace(/^[.\/]+/, '').split('?')[0];
+      for (var i = 0; i < rules.length; i++) {
+        if (path === rules[i][0] || path.indexOf(rules[i][0] + '/') === 0) return rules[i][1];
+      }
+      return desktop + 'index.htm';
+    }
+    if (typeof location !== 'undefined') location.replace(quickRefTarget(location.hash));
+  </script>
 </head>
-<body>
-  <div data-app id="main">Please wait...</div>
-  <script>
-    // Chronoscan Capture
-    // jr>reymad@nov2020
-    window.$docsify = {
-      el: "#main",
-      // repo: 'https://github.com/chronoscan-capture/ChronoLite-docs.git',
-      repo: 'https://github.com/chronoscan-capture/quick-ref.git',
-      name: '<span><img src="./_images_/chronoscan_logo_40.png" style="margin-bottom: -10px" /></span> <span>ChronoScan Capture</span><br /> <small style="font-size: 13px;">Quick reference guide</small>',
-      // logo: './images/clock_forward_40.png',
-      themeColor: '#4d90fe',// Chronoscan blue,
-      loadSidebar: true,
-      alias: {
-        '/.*/_sidebar.md': '/_sidebar.md'
-      },
-      // search: 'auto', // default
-      // complete configuration parameters
-      search: {
-        maxAge: 86400000, // Expiration time, the default one day
-        paths: 'auto',
-        placeholder: 'Type to search',
-        noData: 'No Results!',
-        // Headline depth, 1 - 6
-        depth: 6,
-        hideOtherSidebarContent: false, // whether or not to hide other sidebar content
-      },
-      pagination: {
-        previousText: 'Previous',
-        nextText: 'Next',
-        crossChapter: true,
-        crossChapterText: true,
-      },
-    }
-  </script>
-  <script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
-  
-  <!-- plugins -->
-  <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
-  <script src="//unpkg.com/docsify-pagination/dist/docsify-pagination.min.js"></script>
-  <!--expandible menu-->
-  <script src="//unpkg.com/docsify-sidebar-collapse/dist/docsify-sidebar-collapse.min.js"></script>
-  <!--zoom image-->
-  <script src="//unpkg.com/docsify/lib/plugins/zoom-image.min.js"></script>
-
-  <style>
-    img[src*="#bordered"] {
-        border: 1px solid #f1f1f1;
-    }
-    img.bordered{
-      border: 1px solid #f1f1f1;
-    }
-    /* arrow sidebar style */
-    .sidebar-nav li {
-      position: relative;
-      margin: 0;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
-    .sidebar-nav ul:not(.app-sub-sidebar) > li:not(.file)::before {
-      content: '';
-      display: block;
-      position: absolute;
-      top: 11px;
-      left: -12px;
-      height: 6px;
-      width: 6px;
-      border-right: 1px solid #505d6b;
-      border-bottom: 1px solid #505d6b;
-      transform: rotate(-45deg);
-      transition: transform 0.1s;
-    }
-
-    .sidebar-nav ul:not(.app-sub-sidebar) > li.open::before {
-      transform: rotate(45deg);
-    }
-
-    .sidebar-nav ul:not(.app-sub-sidebar) > li.collapse::before {
-      transform: rotate(-45deg);
-    }
-    span.img-alt, .caption {
-      font-size: small;
-      color: #B0B0B0;
-    }
-
-    /**/
-  </style>
-  <script>
-    console.log("-------------------------------")
-    console.log(new Date().getFullYear()  + ' - reymad@ChronoScanCapture')
-    console.log("-------------------------------")
-  </script>
+<body style="font-family:Arial,sans-serif;margin:3rem">
+  <p>The ChronoScan documentation has moved:</p>
+  <ul>
+    <li><a href="https://chronoscan.org/doc/index.htm">ChronoScan manual</a></li>
+    <li><a href="https://chronoscan.org/wcidoc/index.htm">ChronoScan Enterprise (web) manual</a></li>
+  </ul>
 </body>
 </html>
-

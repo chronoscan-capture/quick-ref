@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ChronoScan documentation</title>
+  <link rel="shortcut icon" href="/quick-ref/favicon.ico">
+  <script>
+    // The documentation lives in the official manuals at chronoscan.org. This page only forwards the old quick-ref
+    // addresses, which installed ChronoScan versions still open (help buttons, wci_params descriptions). Do not remove it.
+    function quickRefTarget(hash) {
+      var web = 'https://chronoscan.org/wcidoc/', desktop = 'https://chronoscan.org/doc/';
+      var rules = [ // first match wins
+        ['enterprise/administration', web + 'database_parameters.htm'],
+        ['enterprise/enterprise-backup', web + 'enterprise_backup_from_the_web_interface.htm'],
+        ['enterprise/users/user-password-man', web + 'changing_your_own_password.htm'],
+        ['enterprise/users', web + 'password_policy.htm'],
+        ['enterprise/reports', web + 'scheduling_reports.htm'],
+        ['enterprise/indexer', web + 'field_scripts_in_the_indexer.htm'],
+        ['enterprise/jobs', web + 'chronoscript_editor.htm'],
+        ['enterprise', web + 'index.htm'],
+        ['desktop/debugging-vbscripts', desktop + 'debugging_vbscripts.htm']
+      ];
+      var path = String(hash || '').toLowerCase().replace(/^#/, '').replace(/^[.\/]+/, '').split('?')[0];
+      for (var i = 0; i < rules.length; i++) {
+        if (path === rules[i][0] || path.indexOf(rules[i][0] + '/') === 0) return rules[i][1];
+      }
+      return desktop + 'index.htm';
+    }
+    if (typeof location !== 'undefined') location.replace(quickRefTarget(location.hash));
+  </script>
+</head>
+<body style="font-family:Arial,sans-serif;margin:3rem">
+  <p>The ChronoScan documentation has moved:</p>
+  <ul>
+    <li><a href="https://chronoscan.org/doc/index.htm">ChronoScan manual</a></li>
+    <li><a href="https://chronoscan.org/wcidoc/index.htm">ChronoScan Enterprise (web) manual</a></li>
+  </ul>
+</body>
+</html>
